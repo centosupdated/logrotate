@@ -1,7 +1,7 @@
 Summary: Rotates, compresses, removes and mails system log files
 Name: logrotate
 Version: 3.8.6
-Release: 17%{?dist}
+Release: 19%{?dist}
 License: GPL+
 Group: System Environment/Base
 URL: https://github.com/logrotate/logrotate
@@ -54,6 +54,12 @@ Patch19: logrotate-3.8.6-monthly-dst.patch
 # fix #1374550 - unlink destination file when rotation fails
 Patch20: logrotate-3.8.6-unlink-on-failure.patch
 
+# fix #1631218 - rename already existing file
+Patch21: logrotate-3.8.6-rename-existing.patch
+
+# fix #1680436 - do not treat errors in reading configuration as fatal
+Patch22: logrotate-3.8.6-config-error.patch
+
 Requires: coreutils >= 5.92 popt
 BuildRequires: libselinux-devel popt-devel libacl-devel acl
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -92,6 +98,8 @@ log files on your system.
 %patch18 -p1
 %patch19 -p1
 %patch20 -p1
+%patch21 -p1
+%patch22 -p1
 
 %build
 make %{?_smp_mflags} RPM_OPT_FLAGS="$RPM_OPT_FLAGS" WITH_SELINUX=yes WITH_ACL=yes
@@ -140,6 +148,13 @@ rm -rf $RPM_BUILD_ROOT
 %config(noreplace) %{_sysconfdir}/rwtab.d/logrotate
 
 %changelog
+* Wed Aug 07 2019 Kamil Dudka <kdudka@redhat.com> - 3.8.6-19
+- related #1631218 - eliminate a time-of-check/time-of-use race condition
+
+* Tue Aug 06 2019 Kamil Dudka <kdudka@redhat.com> - 3.8.6-18
+- fix #1680436 - do not treat errors in reading configuration as fatal
+- fix #1631218 - rename already existing file
+
 * Fri Jun 15 2018 Kamil Dudka <kdudka@redhat.com> - 3.8.6-17
 - fix #1374550 - unlink destination file when rotation fails
 
