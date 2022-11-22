@@ -1,7 +1,7 @@
 Summary: Rotates, compresses, removes and mails system log files
 Name: logrotate
 Version: 3.14.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv2+
 Url: https://github.com/logrotate/logrotate
 Source: https://github.com/logrotate/logrotate/releases/download/%{version}/logrotate-%{version}.tar.xz
@@ -27,6 +27,9 @@ Patch3:   0003-logrotate-3.14.0-broken-symlink.patch
 
 # logrotate.8: encourage admins to use the `su` directive (#1759770)
 Patch4:   0004-logrotate-3.14.0-man-page-su.patch
+
+# create /var/log/btmp with mode 0660 (#2061561)
+Patch5:   0005-logrotate-3.14.0-btmp-create-mode.patch
 
 %description
 The logrotate utility is designed to simplify the administration of
@@ -113,6 +116,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rwtab.d/logrotate
 
 %changelog
+* Mon Nov 14 2022 Kamil Dudka <kdudka@redhat.com> - 3.14.0-5
+- create /var/log/btmp with mode 0660 (#2061561)
+
 * Wed May 06 2020 Kamil Dudka <kdudka@redhat.com> - 3.14.0-4
 - logrotate.8: encourage admins to use the `su` directive (#1759770)
 - do not abort globbing on broken symlink (#1723265)
