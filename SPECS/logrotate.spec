@@ -1,7 +1,7 @@
 Summary: Rotates, compresses, removes and mails system log files
 Name: logrotate
 Version: 3.14.0
-Release: 5%{?dist}
+Release: 6%{?dist}
 License: GPLv2+
 Url: https://github.com/logrotate/logrotate
 Source: https://github.com/logrotate/logrotate/releases/download/%{version}/logrotate-%{version}.tar.xz
@@ -30,6 +30,9 @@ Patch4:   0004-logrotate-3.14.0-man-page-su.patch
 
 # create /var/log/btmp with mode 0660 (#2061561)
 Patch5:   0005-logrotate-3.14.0-btmp-create-mode.patch
+
+# enforce stricter parsing of config files (#2148925)
+Patch6:   0006-logrotate-3.14.0-stricter-config-parser.patch
 
 %description
 The logrotate utility is designed to simplify the administration of
@@ -116,6 +119,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rwtab.d/logrotate
 
 %changelog
+* Tue Dec 20 2022 Kamil Dudka <kdudka@redhat.com> - 3.14.0-6
+- enforce stricter parsing of config files (#2148925)
+
 * Mon Nov 14 2022 Kamil Dudka <kdudka@redhat.com> - 3.14.0-5
 - create /var/log/btmp with mode 0660 (#2061561)
 
