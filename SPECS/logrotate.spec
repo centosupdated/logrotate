@@ -1,7 +1,7 @@
 Summary: Rotates, compresses, removes and mails system log files
 Name: logrotate
 Version: 3.18.0
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv2+
 URL: https://github.com/logrotate/logrotate
 Source0: https://github.com/logrotate/logrotate/releases/download/%{version}/logrotate-%{version}.tar.xz
@@ -18,6 +18,9 @@ Patch:   0003-logrotate-3.18.0-renamecopy-excl.patch
 
 # fix potential DoS from unprivileged users via the state file (CVE-2022-1348)
 Patch:   0004-logrotate-3.18.0-CVE-2022-1348.patch
+
+# enforce stricter parsing of config files (#2148925)
+Patch:   0005-logrotate-3.18.0-stricter-config-parser.patch
 
 BuildRequires: acl
 BuildRequires: automake
@@ -119,6 +122,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rwtab.d/logrotate
 
 %changelog
+* Tue Dec 20 2022 Kamil Dudka <kdudka@redhat.com> - 3.18.0-8
+- enforce stricter parsing of config files (#2148925)
+
 * Fri May 27 2022 Kamil Dudka <kdudka@redhat.com> - 3.18.0-7
 - lockState: do not print `error:` when exit code is unaffected (#2090926)
 
